@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلبات العروض | الثانوية الإعدادية 11 يناير</title>
+<style>
+:root{--navy:#123653;--blue:#176b87;--gold:#d6a84f;--ink:#203244;--muted:#657789;--bg:#f3f6f8;--white:#fff;--line:#dce5eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#0e2e49,#176b87);color:white;padding:22px max(5vw,20px);border-bottom:5px solid var(--gold)}
+.head{max-width:1150px;margin:auto;display:flex;align-items:center;gap:18px}.seal{width:62px;height:62px;border:2px solid #e7c77e;border-radius:50%;display:grid;place-items:center;font-size:25px;flex:none}
+h1{font-size:clamp(20px,3vw,30px);margin:0}.sub{opacity:.85;margin:4px 0 0;font-size:14px}
+nav{max-width:1150px;margin:18px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{border:0;border-radius:9px;padding:10px 16px;background:white;color:var(--navy);font-weight:bold;cursor:pointer}
+nav button.active,.btn.primary{background:var(--gold);color:#182f40}nav button:hover,.btn:hover{filter:brightness(.96)}
+main{max-width:1150px;margin:26px auto;padding:0 18px}.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;margin-bottom:20px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h2{margin:0 0 7px;color:var(--navy)}.hero p{margin:0;color:var(--muted)}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#edf4f7;border-radius:12px;padding:12px 18px;text-align:center;min-width:95px}.stat b{display:block;font-size:22px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 3px 12px #17344b0a}.card h3{margin:0 0 10px;color:var(--navy)}.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#eaf4f5;color:#176276;border-radius:30px;padding:3px 10px;font-size:12px}.tag.closed{background:#fcebea;color:#9b3934}.tag.pending{background:#fff4db;color:#805b13}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{background:#e8f0f4}.btn.primary{background:var(--gold)}.btn.small{padding:7px 11px;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.section-title h2{font-size:21px;margin:0;color:var(--navy)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{font-weight:bold;font-size:14px}input,select,textarea{width:100%;margin-top:5px;border:1px solid #cbd8e0;border-radius:8px;padding:11px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;grid-column:1/-1}
+.full{grid-column:1/-1}.notice{padding:12px 15px;background:#fff7e7;border-right:4px solid var(--gold);border-radius:8px;font-size:14px;margin:12px 0}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:13px}
+.doc{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.doc:last-child{border:0}
+@media(max-width:600px){form{grid-template-columns:1fr}.full,textarea{grid-column:auto}.head{align-items:flex-start}.hero{padding:18px}}
+</style></head>
+<body>
+<header><div class="head"><div class="seal">✦</div><div><h1>جمعية دعم مدرسة النجاح</h1><div class="sub">الثانوية الإعدادية 11 يناير</div><div class="sub">فضاء طلبات العروض والتدبير الجمعوي</div></div></div>
+<nav id="nav"><button class="active" data-page="home">الرئيسية</button><button data-page="offers">طلبات العروض</button><button data-page="submit">إيداع طلب عرض</button><button data-page="docs">الوثائق والمراجع</button><button data-page="account">حسابي</button><button data-page="admin">إدارة الموقع</button></nav></header>
+<main>
+<section id="home" class="page">
+<div class="hero"><div><h2>مرحبا بكم في البوابة الرقمية لطلبات العروض</h2><p>إعلان طلبات العروض، الاطلاع على الوثائق، وإيداع الطلبات داخل الآجال المحددة.</p></div><div class="stats"><div class="stat"><b id="openCount">0</b><small>عروض مفتوحة</small></div><div class="stat"><b id="requestCount">0</b><small>طلبات مودعة</small></div></div></div>
+<div class="grid"><div class="card"><h3>طلبات العروض المفتوحة</h3><p class="muted">تصفح الإعلانات السارية والوثائق المرتبطة بها.</p><button class="btn primary" onclick="showPage('offers')">عرض الإعلانات</button></div><div class="card"><h3>إيداع طلب</h3><p class="muted">حدد الإعلان والجمعية ورقم الطلب والسنة والموضوع.</p><button class="btn" onclick="showPage('submit')">إيداع طلب جديد</button></div><div class="card"><h3>المراجع المالية</h3><p class="muted">الاطلاع على دليل التدبير المالي ومجالات صرف الجمعية الرياضية.</p><button class="btn" onclick="showPage('docs')">فتح الوثائق</button></div></div>
+<div class="notice">تنبيه: لا يقبل النظام إيداع أي طلب بعد انتهاء أجل الإعلان. كما يتوقف عرض تفاصيل الإعلان للمستعملين بعد انتهاء مدته.</div>
+</section>
+<section id="offers" class="page hidden"><div class="section-title"><h2>الإعلانات وطلبات العروض</h2><span class="muted">مرتبة من الأحدث إلى الأقدم</span></div><div id="offersList" class="grid"></div></section>
+<section id="submit" class="page hidden"><div class="card"><h2>إيداع طلب مرتبط بإعلان</h2><p class="muted">يجب تسجيل الدخول بحساب مفعل قبل الإرسال.</p><form id="requestForm">
+<label>طلب العرض<select id="offerSelect" required><option value="">اختر طلب العرض</option></select></label>
+<label>الجمعية صاحبة الطلب<select id="association" required><option value="">اختر الجمعية</option><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label>
+<label>رقم الطلب<input id="reqNo" required placeholder="مثال: 03"></label>
+<label>السنة<input id="reqYear" type="number" min="2020" max="2100" required placeholder="2026"></label>
+<label class="full">موضوع الطلب<input id="reqSubject" required placeholder="موضوع الطلب"></label>
+<label class="full">ملاحظات إضافية<textarea id="reqNotes" placeholder="اختياري"></textarea></label>
+<div class="full"><button class="btn primary" type="submit">إرسال الطلب</button></div></form><div id="requestMsg" class="notice hidden"></div></div></section>
+<section id="docs" class="page hidden"><div class="card"><h2>الوثائق والمراجع</h2><div class="doc"><div><b>دليل مسطري في شأن التدبير المالي لجمعيات دعم مدرسة النجاح</b><div class="muted">وزارة التربية الوطنية ووزارة الاقتصاد والمالية – يوليوز 2023</div></div><a class="btn primary" href="documents/guide-financier.pdf" target="_blank">تحميل الدليل PDF</a></div>
+<div class="doc"><div><b>مجالات صرف الجمعيات الرياضية المدرسية</b><div class="muted">الجامعة الملكية المغربية للرياضة المدرسية – دورية رقم 3</div></div><a class="btn primary" href="documents/domaines-sport.pdf" target="_blank">تحميل الدورية PDF</a></div>
+<div class="notice"><b>مقتطف من دليل التدبير المالي:</b> يتناول الدليل الميزانية، الموارد/المداخيل، المصاريف/النفقات، مسك السجلات المحاسبية ووثائق الإثبات، والتتبع والتقييم. وتعرض الصفحات 9–12 مجالات الصرف ومسطرته.</div>
+<div class="notice"><b>مجالات صرف الجمعية الرياضية المدرسية:</b> تشمل الدورية تنظيم التظاهرات الرياضية، التنقل والتغذية، اقتناء التجهيزات واللوازم الرياضية، التكوين، التحكيم، الإسعافات الأولية، والتواصل والتوثيق، وفق التفاصيل الواردة في الوثيقة المرفقة.</div></div></section>
+<section id="account" class="page hidden"><div class="grid"><div class="card"><h2>إنشاء حساب</h2><form id="signup"><label class="full">الاسم الكامل<input required id="fullName"></label><label>البريد الإلكتروني<input type="email" required id="email"></label><label>الهاتف<input id="phone"></label><label class="full">الجمعية<select id="userAssociation"><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label><label class="full">كلمة المرور<input type="password" required id="password" minlength="8"></label><div class="full"><button class="btn primary">إرسال طلب إنشاء الحساب</button></div></form><div id="signupMsg" class="notice hidden"></div></div><div class="card"><h2>تسجيل الدخول</h2><form id="login"><label class="full">البريد الإلكتروني<input type="email" id="loginEmail" required></label><label class="full">كلمة المرور<input type="password" id="loginPassword" required></label><div class="full"><button class="btn primary">دخول</button></div></form><p id="loginMsg" class="notice hidden"></p><button class="btn" onclick="logout()">تسجيل الخروج</button></div></div><div class="notice">تفعيل الحساب يتم بعد موافقة مدير الموقع. للتواصل الإداري: <b>col.11janvie.ag@gmail.com</b></div></section>
+<section id="admin" class="page hidden"><div class="card"><h2>لوحة إدارة الموقع (واجهة تجريبية)</h2><p class="muted">في النسخة المنشورة يجب حماية هذه اللوحة بصلاحيات مدير موثقة على الخادم.</p><h3>إعلانات جديدة</h3><form id="offerForm"><label>عنوان طلب العرض<input id="offerTitle" required></label><label>رقم الإعلان<input id="offerNumber" required></label><label>تاريخ ووقت نهاية العرض<input id="offerDeadline" type="datetime-local" required></label><label class="full">وصف الإعلان<textarea id="offerDescription"></textarea></label><label class="full">طلب عرض الأثمان / وثائق العرض (PDF أو صورة)
+<input id="offerFile" type="file" accept="application/pdf,image/*">
+<small class="muted">يمكن تحميل ملف PDF أو صورة (JPG / PNG / WEBP). يرفق الملف بالإعلان ليتمكن المستعملون من الاطلاع عليه.</small>
+</label><div class="full"><button class="btn primary">نشر الإعلان</button></div></form></div><div class="card" style="margin-top:16px"><h3>طلبات تفعيل الحسابات</h3><div id="pendingUsers" class="muted">لا توجد طلبات حاليا.</div></div><div class="card" style="margin-top:16px"><h3>الطلبات المودعة</h3><div id="adminRequests" class="muted">لا توجد طلبات.</div></div></section>
+</main><footer>جمعية دعم مدرسة النجاح – الثانوية الإعدادية 11 يناير<br>البوابة المعلوماتية لطلبات العروض</footer>
+<script>
+
+const FILE_DB='elevenjanvier_files', FILE_STORE='attachments';
+function openFileDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(FILE_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(FILE_STORE))req.result.createObjectStore(FILE_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putAttachment(id,file){const db=await openFileDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FILE_STORE,'readwrite');tx.objectStore(FILE_STORE).put({blob:file,name:file.name,type:file.type},id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getAttachment(id){const db=await openFileDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FILE_STORE,'readonly');const req=tx.objectStore(FILE_STORE).get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}
+async function deleteAttachment(id){const db=await openFileDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FILE_STORE,'readwrite');tx.objectStore(FILE_STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+
+const $=id=>document.getElementById(id); const key='11janvier_demo_';
+let offers=JSON.parse(localStorage.getItem(key+'offers')||'[]'), users=JSON.parse(localStorage.getItem(key+'users')||'[]'), requests=JSON.parse(localStorage.getItem(key+'requests')||'[]'), current=JSON.parse(sessionStorage.getItem(key+'current')||'null');
+function save(){localStorage.setItem(key+'offers',JSON.stringify(offers));localStorage.setItem(key+'users',JSON.stringify(users));localStorage.setItem(key+'requests',JSON.stringify(requests));}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));render();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function isOpen(o){return new Date(o.deadline).getTime()>Date.now()}
+function render(){let open=offers.filter(isOpen).sort((a,b)=>b.created-a.created);$('openCount').textContent=open.length;$('requestCount').textContent=requests.length;
+$('offersList').innerHTML=open.length?open.map(o=>`<article class="card"><span class="tag">مفتوح</span><h3>${esc(o.title)}</h3><p>${esc(o.description||'')}</p><p class="muted">رقم الإعلان: ${esc(o.number)} · آخر أجل: ${new Date(o.deadline).toLocaleString('ar-MA')}</p>
+${o.fileId?`<p><button class="btn small" onclick="downloadOfferFile('${o.id}')">تحميل طلب عرض الأثمان / الوثيقة</button></p>`:''}
+<button class="btn primary small" onclick="chooseOffer('${o.id}')">إيداع طلب لهذا الإعلان</button></article>`).join(''):'<div class="card">لا توجد حاليا إعلانات مفتوحة.</div>';
+$('offerSelect').innerHTML='<option value="">اختر طلب العرض</option>'+open.map(o=>`<option value="${o.id}">${esc(o.title)} – ${esc(o.number)}</option>`).join('');
+$('pendingUsers').innerHTML=users.filter(u=>!u.active).map(u=>`<div class="doc"><span>${esc(u.name)} – ${esc(u.email)}</span><button class="btn small" onclick="activate('${u.id}')">موافقة وتفعيل</button></div>`).join('')||'لا توجد طلبات تفعيل.';
+$('adminRequests').innerHTML=requests.slice().sort((a,b)=>b.created-a.created).map(r=>`<div class="doc"><span>${esc(r.no)}/${esc(r.year)} – ${esc(r.subject)} (${esc(r.association)})</span><small>${new Date(r.created).toLocaleString('ar-MA')}</small></div>`).join('')||'لا توجد طلبات.';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chooseOffer(id){showPage('submit');$('offerSelect').value=id}
+$('signup').onsubmit=e=>{e.preventDefault();users.push({id:crypto.randomUUID(),name:$('fullName').value,email:$('email').value,phone:$('phone').value,association:$('userAssociation').value,password:$('password').value,active:false});save();$('signupMsg').textContent='تم تسجيل طلبك. الحساب في انتظار موافقة مدير الموقع.';$('signupMsg').classList.remove('hidden');e.target.reset();render()};
+$('login').onsubmit=e=>{e.preventDefault();let u=users.find(x=>x.email===$('loginEmail').value&&x.password===$('loginPassword').value);if(!u){$('loginMsg').textContent='بيانات الدخول غير صحيحة.'}else if(!u.active){$('loginMsg').textContent='حسابك لم يفعل بعد من طرف المدير.'}else{current={id:u.id,name:u.name,email:u.email};sessionStorage.setItem(key+'current',JSON.stringify(current));$('loginMsg').textContent='مرحبا '+u.name} $('loginMsg').classList.remove('hidden')};
+function logout(){current=null;sessionStorage.removeItem(key+'current');alert('تم تسجيل الخروج من هذه الجلسة التجريبية.')}
+$('requestForm').onsubmit=e=>{e.preventDefault();if(!current){$('requestMsg').textContent='يرجى تسجيل الدخول بحساب مفعل أولا.';$('requestMsg').classList.remove('hidden');return}let o=offers.find(x=>x.id===$('offerSelect').value);if(!o||!isOpen(o)){ $('requestMsg').textContent='انتهت مدة الإعلان أو لم يعد متاحا.';$('requestMsg').classList.remove('hidden');render();return}requests.push({id:crypto.randomUUID(),offer:o.title,no:$('reqNo').value,year:$('reqYear').value,subject:$('reqSubject').value,association:$('association').value,notes:$('reqNotes').value,user:current.email,created:Date.now()});save();$('requestMsg').textContent='تم تسجيل الطلب في النموذج التجريبي.';$('requestMsg').classList.remove('hidden');e.target.reset();render()};
+$('offerForm').onsubmit=async e=>{
+e.preventDefault();
+const file=$('offerFile').files[0];
+if(file && !(file.type==='application/pdf' || file.type.startsWith('image/'))){
+alert('يرجى اختيار ملف PDF أو صورة فقط.');return;
+}
+if(file && file.size>10*1024*1024){
+alert('حجم الملف يتجاوز 10 ميغابايت.');return;
+}
+const offerId=crypto.randomUUID();
+try{
+if(file) await putAttachment(offerId,file);
+offers.push({id:offerId,title:$('offerTitle').value,number:$('offerNumber').value,deadline:$('offerDeadline').value,description:$('offerDescription').value,fileId:file?offerId:null,fileName:file?file.name:'',fileType:file?file.type:'',created:Date.now()});
+save();e.target.reset();render();alert('تم نشر الإعلان وحفظ الوثيقة في هذا المتصفح.');
+}catch(err){
+alert('تعذر حفظ الوثيقة. جرب ملفا أصغر أو متصفحا حديثا.');
+}
+};
+async function downloadOfferFile(offerId){
+try{
+const item=await getAttachment(offerId);
+if(!item){alert('الوثيقة غير موجودة في مساحة التخزين لهذا المتصفح.');return;}
+const url=URL.createObjectURL(item.blob);
+const a=document.createElement('a');a.href=url;a.download=item.name||'document';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}catch(e){alert('تعذر تحميل الوثيقة.');}
+}
+function activate(id){let u=users.find(x=>x.id===id);if(u)u.active=true;save();render()}
+render();
+</script></body></html>
