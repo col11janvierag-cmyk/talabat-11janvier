@@ -46,7 +46,8 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 <div class="doc"><div><b>مجالات صرف الجمعيات الرياضية المدرسية</b><div class="muted">الجامعة الملكية المغربية للرياضة المدرسية – دورية رقم 3</div></div><a class="btn primary" href="documents/domaines-sport.pdf" target="_blank">تحميل الدورية PDF</a></div>
 <div class="notice"><b>مقتطف من دليل التدبير المالي:</b> يتناول الدليل الميزانية، الموارد/المداخيل، المصاريف/النفقات، مسك السجلات المحاسبية ووثائق الإثبات، والتتبع والتقييم. وتعرض الصفحات 9–12 مجالات الصرف ومسطرته.</div>
 <div class="notice"><b>مجالات صرف الجمعية الرياضية المدرسية:</b> تشمل الدورية تنظيم التظاهرات الرياضية، التنقل والتغذية، اقتناء التجهيزات واللوازم الرياضية، التكوين، التحكيم، الإسعافات الأولية، والتواصل والتوثيق، وفق التفاصيل الواردة في الوثيقة المرفقة.</div></div></section>
-<section id="account" class="page hidden"><div class="grid"><div class="card"><h2>إنشاء حساب</h2><form id="signup"><label class="full">الاسم الكامل<input required id="fullName"></label><label>البريد الإلكتروني<input type="email" required id="email"></label><label>الهاتف<input id="phone"></label><label class="full">الجمعية<select id="userAssociation"><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label><label class="full">كلمة المرور<input type="password" required id="password" minlength="8"></label><div class="full"><button class="btn primary">إرسال طلب إنشاء الحساب</button></div></form><div id="signupMsg" class="notice hidden"></div></div><div class="card"><h2>تسجيل الدخول</h2><form id="login"><label class="full">البريد الإلكتروني<input type="email" id="loginEmail" required></label><label class="full">كلمة المرور<input type="password" id="loginPassword" required></label><div class="full"><button class="btn primary">دخول</button></div></form><p id="loginMsg" class="notice hidden"></p><button type="button" class="btn small" onclick="resetPassword()">نسيت كلمة المرور؟ أرسل رابط إعادة التعيين</button><button id="logoutButton" class="btn hidden" onclick="logout()">تسجيل الخروج</button><div id="accountStatus" class="notice">لم يتم تسجيل الدخول.</div></div></div><div class="notice">تفعيل الحساب يتم بعد موافقة مدير الموقع. للتواصل الإداري: <b>col.11janvier.ag@gmail.com</b></div><div class="card" style="margin-top:16px"><h3>مشاركاتي</h3><div id="myProposals" class="muted">سجل الدخول للاطلاع على مشاركاتك.</div></div></section>
+<section id="account" class="page hidden"><div class="grid"><div class="card"><h2>إنشاء حساب</h2><form id="signup"><label class="full">الاسم الكامل<input required id="fullName"></label><label>البريد الإلكتروني<input type="email" required id="email"></label><label>الهاتف<input id="phone"></label><label class="full">الجمعية<select id="userAssociation"><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label><label class="full">كلمة المرور<input type="password" required id="password" minlength="8"></label><div class="full"><button class="btn primary">إرسال طلب إنشاء الحساب</button></div></form><div id="signupMsg" class="notice hidden"></div></div><div class="card"><h2>تسجيل الدخول</h2><form id="login"><label class="full">البريد الإلكتروني<input type="email" id="loginEmail" required></label><label class="full">كلمة المرور<input type="password" id="loginPassword" required></label><div class="full"><button class="btn primary">دخول</button></div></form><p id="loginMsg" class="notice hidden"></p><button type="button" class="btn small" onclick="resetPassword()">نسيت كلمة المرور؟ أرسل رابط إعادة التعيين</button>
+<form id="recoveryForm" class="hidden" style="margin-top:14px"><label class="full">كلمة المرور الجديدة<input type="password" id="newPassword" minlength="8" required></label><label class="full">تأكيد كلمة المرور<input type="password" id="confirmPassword" minlength="8" required></label><button class="btn primary" type="submit">حفظ كلمة المرور الجديدة</button></form><p id="recoveryMsg" class="notice hidden"></p><button id="logoutButton" class="btn hidden" onclick="logout()">تسجيل الخروج</button><div id="accountStatus" class="notice">لم يتم تسجيل الدخول.</div></div></div><div class="notice">تفعيل الحساب يتم بعد موافقة مدير الموقع. للتواصل الإداري: <b>col.11janvier.ag@gmail.com</b></div><div class="card" style="margin-top:16px"><h3>مشاركاتي</h3><div id="myProposals" class="muted">سجل الدخول للاطلاع على مشاركاتك.</div></div></section>
 <section id="admin" class="page hidden"><div class="card"><h2>لوحة إدارة الموقع</h2><p class="muted">هذه الصفحة متاحة لحساب المدير فقط، وتتحقق صلاحيات العمليات أيضاً عبر سياسات Supabase.</p><h3>إعلانات جديدة</h3><form id="offerForm"><label>عنوان طلب العرض<input id="offerTitle" required></label><label>رقم الإعلان<input id="offerNumber" required></label><label>تاريخ ووقت نهاية العرض<input id="offerDeadline" type="datetime-local" required></label><label class="full">وصف الإعلان<textarea id="offerDescription"></textarea></label><label class="full">طلب عرض الأثمان / وثائق العرض (PDF أو صورة)
 <input id="offerFile" type="file" accept="application/pdf,image/*">
 <small class="muted">يمكن تحميل ملف PDF أو صورة (JPG / PNG / WEBP). يرفق الملف بالإعلان ليتمكن المستعملون من الاطلاع عليه.</small>
@@ -232,6 +233,18 @@ async function resetPassword() {
   if (error) { msg("loginMsg","تعذر إرسال رابط إعادة التعيين: "+error.message,true); return; }
   msg("loginMsg","إذا كان البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.");
 }
+$("recoveryForm").onsubmit = async e => {
+  e.preventDefault();
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
+  if (password.length < 8) { msg("recoveryMsg","يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",true); return; }
+  if (password !== confirm) { msg("recoveryMsg","كلمتا المرور غير متطابقتين.",true); return; }
+  const { error } = await sb.auth.updateUser({ password });
+  if (error) { msg("recoveryMsg","تعذر تحديث كلمة المرور: "+error.message,true); return; }
+  $("recoveryForm").classList.add("hidden");
+  msg("recoveryMsg","تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.");
+  $("loginPassword").focus();
+};
 $("login").onsubmit = async e => {
   e.preventDefault(); clearMsg("loginMsg");
   const { error } = await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
@@ -324,6 +337,11 @@ async function initialize() {
   } catch (e) { console.error(e); alert("تعذر الاتصال بقاعدة البيانات. تحقق من إعدادات Supabase: "+e.message); }
 }
 sb.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    $("recoveryForm").classList.remove("hidden");
+    msg("recoveryMsg","الرابط صالح. أدخل كلمة مرور جديدة ثم اضغط حفظ.");
+    showPage("account");
+  }
   if (event === "SIGNED_OUT") { currentUser=null; profile=null; isAdmin=false; myProposals=[]; updateNav(); renderAccount(); }
   else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
     setTimeout(() => initializeUser().catch(err => console.error(err)), 0);
