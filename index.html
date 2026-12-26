@@ -167,7 +167,7 @@ async function renderAdmin() {
   try {
     const [u, p, t] = await Promise.all([
       sb.from("profiles").select("id,email,full_name,organization,status,role").eq("status","pending").order("created_at"),
-      sb.from("proposals").select("*, profiles(full_name,email), tenders(title,reference)").order("submitted_at",{ascending:false}),
+      sb.from("proposals").select("*, tenders(title,reference)").order("submitted_at",{ascending:false}),
       sb.from("tenders").select("*").order("created_at",{ascending:false})
     ]);
     if (u.error) throw u.error; if (p.error) throw p.error; if (t.error) throw t.error;
