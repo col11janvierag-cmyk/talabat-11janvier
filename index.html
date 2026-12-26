@@ -141,7 +141,7 @@ function renderAccount() {
   const status = $("accountStatus");
   if (status) {
     if (!currentUser) status.innerHTML = "لم يتم تسجيل الدخول.";
-    else status.innerHTML = '<b>الحساب:</b> '+esc(currentUser.email)+' — '+(isAdmin ? '<span class="tag">مدير الموقع</span>' : profile && profile.status === "approved" ? '<span class="tag">حساب معتمد</span>' : '<span class="tag pending">في انتظار الموافقة</span>'));
+    else status.innerHTML = '<b>الحساب:</b> '+esc(currentUser.email)+' — '+(isAdmin ? '<span class="tag">مدير الموقع</span>' : profile && profile.status === "approved" ? '<span class="tag">حساب معتمد</span>' : '<span class="tag pending">في انتظار الموافقة</span>');
   }
   const signed = !!currentUser;
   $("signup").classList.toggle("hidden", signed);
