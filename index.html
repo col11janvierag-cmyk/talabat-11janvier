@@ -46,7 +46,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 <div class="doc"><div><b>مجالات صرف الجمعيات الرياضية المدرسية</b><div class="muted">الجامعة الملكية المغربية للرياضة المدرسية – دورية رقم 3</div></div><a class="btn primary" href="documents/domaines-sport.pdf" target="_blank">تحميل الدورية PDF</a></div>
 <div class="notice"><b>مقتطف من دليل التدبير المالي:</b> يتناول الدليل الميزانية، الموارد/المداخيل، المصاريف/النفقات، مسك السجلات المحاسبية ووثائق الإثبات، والتتبع والتقييم. وتعرض الصفحات 9–12 مجالات الصرف ومسطرته.</div>
 <div class="notice"><b>مجالات صرف الجمعية الرياضية المدرسية:</b> تشمل الدورية تنظيم التظاهرات الرياضية، التنقل والتغذية، اقتناء التجهيزات واللوازم الرياضية، التكوين، التحكيم، الإسعافات الأولية، والتواصل والتوثيق، وفق التفاصيل الواردة في الوثيقة المرفقة.</div></div></section>
-<section id="account" class="page hidden"><div class="grid"><div class="card"><h2>إنشاء حساب</h2><form id="signup"><label class="full">الاسم الكامل<input required id="fullName"></label><label>البريد الإلكتروني<input type="email" required id="email"></label><label>الهاتف<input id="phone"></label><label class="full">الجمعية<select id="userAssociation"><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label><label class="full">كلمة المرور<input type="password" required id="password" minlength="8"></label><div class="full"><button class="btn primary">إرسال طلب إنشاء الحساب</button></div></form><div id="signupMsg" class="notice hidden"></div></div><div class="card"><h2>تسجيل الدخول</h2><form id="login"><label class="full">البريد الإلكتروني<input type="email" id="loginEmail" required></label><label class="full">كلمة المرور<input type="password" id="loginPassword" required></label><div class="full"><button class="btn primary">دخول</button></div></form><p id="loginMsg" class="notice hidden"></p><button id="logoutButton" class="btn hidden" onclick="logout()">تسجيل الخروج</button><div id="accountStatus" class="notice">لم يتم تسجيل الدخول.</div></div></div><div class="notice">تفعيل الحساب يتم بعد موافقة مدير الموقع. للتواصل الإداري: <b>col.11janvier.ag@gmail.com</b></div><div class="card" style="margin-top:16px"><h3>مشاركاتي</h3><div id="myProposals" class="muted">سجل الدخول للاطلاع على مشاركاتك.</div></div></section>
+<section id="account" class="page hidden"><div class="grid"><div class="card"><h2>إنشاء حساب</h2><form id="signup"><label class="full">الاسم الكامل<input required id="fullName"></label><label>البريد الإلكتروني<input type="email" required id="email"></label><label>الهاتف<input id="phone"></label><label class="full">الجمعية<select id="userAssociation"><option>جمعية دعم مدرسة النجاح</option><option>الجمعية الرياضية المدرسية</option></select></label><label class="full">كلمة المرور<input type="password" required id="password" minlength="8"></label><div class="full"><button class="btn primary">إرسال طلب إنشاء الحساب</button></div></form><div id="signupMsg" class="notice hidden"></div></div><div class="card"><h2>تسجيل الدخول</h2><form id="login"><label class="full">البريد الإلكتروني<input type="email" id="loginEmail" required></label><label class="full">كلمة المرور<input type="password" id="loginPassword" required></label><div class="full"><button class="btn primary">دخول</button></div></form><p id="loginMsg" class="notice hidden"></p><button type="button" class="btn small" onclick="resetPassword()">نسيت كلمة المرور؟ أرسل رابط إعادة التعيين</button><button id="logoutButton" class="btn hidden" onclick="logout()">تسجيل الخروج</button><div id="accountStatus" class="notice">لم يتم تسجيل الدخول.</div></div></div><div class="notice">تفعيل الحساب يتم بعد موافقة مدير الموقع. للتواصل الإداري: <b>col.11janvier.ag@gmail.com</b></div><div class="card" style="margin-top:16px"><h3>مشاركاتي</h3><div id="myProposals" class="muted">سجل الدخول للاطلاع على مشاركاتك.</div></div></section>
 <section id="admin" class="page hidden"><div class="card"><h2>لوحة إدارة الموقع</h2><p class="muted">هذه الصفحة متاحة لحساب المدير فقط، وتتحقق صلاحيات العمليات أيضاً عبر سياسات Supabase.</p><h3>إعلانات جديدة</h3><form id="offerForm"><label>عنوان طلب العرض<input id="offerTitle" required></label><label>رقم الإعلان<input id="offerNumber" required></label><label>تاريخ ووقت نهاية العرض<input id="offerDeadline" type="datetime-local" required></label><label class="full">وصف الإعلان<textarea id="offerDescription"></textarea></label><label class="full">طلب عرض الأثمان / وثائق العرض (PDF أو صورة)
 <input id="offerFile" type="file" accept="application/pdf,image/*">
 <small class="muted">يمكن تحميل ملف PDF أو صورة (JPG / PNG / WEBP). يرفق الملف بالإعلان ليتمكن المستعملون من الاطلاع عليه.</small>
@@ -222,6 +222,16 @@ $("signup").onsubmit = async e => {
   msg("signupMsg", data.session ? "تم إنشاء الحساب. ينتظر موافقة المدير قبل إيداع المشاركات." : "تم إرسال طلب التسجيل. تحقق من بريدك الإلكتروني لتأكيد الحساب، ثم انتظر موافقة المدير.");
   e.target.reset();
 };
+async function resetPassword() {
+  const email = $("loginEmail").value.trim();
+  clearMsg("loginMsg");
+  if (!email) { msg("loginMsg","اكتب البريد الإلكتروني أولاً، ثم اضغط على رابط إعادة التعيين.",true); $("loginEmail").focus(); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://col11janvierag-cmyk.github.io/talabat-11janvier/"
+  });
+  if (error) { msg("loginMsg","تعذر إرسال رابط إعادة التعيين: "+error.message,true); return; }
+  msg("loginMsg","إذا كان البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.");
+}
 $("login").onsubmit = async e => {
   e.preventDefault(); clearMsg("loginMsg");
   const { error } = await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
@@ -301,6 +311,7 @@ $("offerForm").onsubmit = async e => {
   e.target.reset(); await loadTenders(); await renderAdmin(); alert("تم نشر الإعلان وحفظ وثيقته في Supabase.");
 };
 async function initialize() {
+  if (!window.supabase || !window.supabase.createClient) { alert("تعذر تحميل مكتبة الاتصال. حدّث الصفحة أو جرّب متصفحاً آخر."); return; }
   document.querySelector('nav button[data-page="admin"]').classList.add("hidden");
   $("admin").classList.add("hidden");
   try {
