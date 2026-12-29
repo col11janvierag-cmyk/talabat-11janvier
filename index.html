@@ -138,6 +138,28 @@ async function downloadTenderDocument(id) {
   const { data } = sb.storage.from("tender-documents").getPublicUrl(t.document_path);
   window.open(data.publicUrl, "_blank", "noopener");
 }
+function proposalStatusLabel(status) {
+  const labels={submitted:"قيد الدراسة",accepted:"تم قبول المشاركة – فائزة",rejected:"لم يتم قبول المشاركة"};
+  return '<span class="tag '+(status==="rejected"?"closed":status==="submitted"?"pending":"")+'">'+esc(labels[status]||status||"غير محدد")+'</span>';
+}
+function canEditProposal(p){return !!p&&(!p.status||p.status==="submitted")&&offers.some(t=>t.id===p.tender_id&&isOpen(t));}
+async function editMyProposal(id){
+ const p=myProposals.find(x=>x.id===id);if(!p||!canEditProposal(p)){alert("لا يمكن تعديل المشاركة بعد إغلاق الإعلان أو صدور القرار.");return;}
+ const subject=prompt("موضوع المشاركة:",p.subject||p.title||"");if(subject===null)return;
+ const association=prompt("اسم الجمعية:",p.association||"");if(association===null)return;
+ const number=prompt("رقم الطلب:",p.request_number||"");if(number===null)return;
+ const yearText=prompt("سنة الطلب:",String(p.request_year||new Date().getFullYear()));if(yearText===null)return;
+ const year=Number(yearText);if(!subject.trim()||!association.trim()||!number.trim()||!Number.isInteger(year)||year<2020||year>2100){alert("يرجى إدخال بيانات صحيحة.");return;}
+ const notes=prompt("ملاحظات إضافية:",p.notes||p.description||"");if(notes===null)return;
+ const {error}=await sb.from("proposals").update({title:subject.trim(),subject:subject.trim(),association:association.trim(),request_number:number.trim(),request_year:year,notes:notes.trim(),description:notes.trim()}).eq("id",id).eq("user_id",currentUser.id);
+ if(error){alert("تعذر تعديل المشاركة: "+error.message);return;}await loadMyProposals();alert("تم تحديث المشاركة بنجاح.");
+}
+async function deleteMyProposal(id){
+ const p=myProposals.find(x=>x.id===id);if(!p||!canEditProposal(p)){alert("لا يمكن حذف المشاركة بعد إغلاق الإعلان أو صدور القرار.");return;}
+ if(!confirm("هل أنت متأكد من حذف هذه المشاركة؟ لا يمكن التراجع عن الحذف."))return;
+ const {error}=await sb.from("proposals").delete().eq("id",id).eq("user_id",currentUser.id);
+ if(error){alert("تعذر حذف المشاركة: "+error.message);return;}await loadMyProposals();renderStats();alert("تم حذف المشاركة.");
+}
 function renderAccount() {
   const status = $("accountStatus");
   if (status) {
@@ -153,7 +175,7 @@ function renderAccount() {
   if (myBox) {
     if (!signed) myBox.innerHTML = '<p class="muted">سجل الدخول للاطلاع على مشاركاتك.</p>';
     else if (!profile || profile.status !== "approved") myBox.innerHTML = '<p class="muted">حسابك في انتظار موافقة الإدارة.</p>';
-    else myBox.innerHTML = myProposals.length ? myProposals.map(p => '<div class="doc"><div><b>'+esc(p.title)+'</b><div class="muted">'+esc(p.status)+' · '+(p.submitted_at ? new Date(p.submitted_at).toLocaleString("ar-MA") : "")+'</div></div></div>').join("") : '<p class="muted">لا توجد مشاركات مسجلة.</p>';
+    else myBox.innerHTML = myProposals.length ? myProposals.map(p => '<div class="doc"><div style="width:100%"><b>'+esc(p.title)+'</b><div class="muted">'+proposalStatusLabel(p.status)+' · '+(p.submitted_at ? new Date(p.submitted_at).toLocaleString("ar-MA") : "")+'</div>'+(p.decision_note ? '<div class="notice"><b>ملاحظة المدير:</b> '+esc(p.decision_note)+'</div>' : '')+'<div class="actions">'+(canEditProposal(p) ? '<button class="btn small" onclick="editMyProposal(\''+p.id+'\')">تعديل المشاركة</button><button class="btn small" onclick="deleteMyProposal(\''+p.id+'\')">حذف المشاركة</button>' : '')+'</div></div></div>').join("") : '<p class="muted">لا توجد مشاركات مسجلة.</p>';
   }
 }
 async function loadMyProposals() {
@@ -177,12 +199,12 @@ async function renderAdmin() {
       '<div class="doc"><span>'+esc(x.full_name)+' – '+esc(x.email)+' <small class="muted">'+esc(x.organization || "")+'</small></span><button class="btn small" onclick="approveUser(\''+x.id+'\')">موافقة وتفعيل</button></div>'
     ).join("") : "لا توجد طلبات تفعيل.";
     $("adminRequests").innerHTML = allProposals.length ? allProposals.map(x =>
-      '<div class="doc"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.profiles && x.profiles.full_name || x.user_id)+' · '+esc(x.association || "")+' · '+esc(x.request_number || "")+'/'+esc(x.request_year || "")+' · '+esc(x.status)+'</div><div>'+esc(x.description || "")+'</div><div id="files-'+x.id+'" class="muted">جاري تحميل المرفقات...</div></div></div>'
+      '<div class="doc"><div style="width:100%"><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.user_id)+' · '+esc(x.association||"")+' · '+esc(x.request_number||"")+'/'+esc(x.request_year||"")+' · '+proposalStatusLabel(x.status)+'</div><div>'+esc(x.description||"")+'</div>'+(x.decision_note?'<div class="notice">ملاحظة المدير: '+esc(x.decision_note)+'</div>':'')+'<div id="files-'+x.id+'" class="muted">جاري تحميل المرفقات...</div><div class="actions"><button class="btn small" onclick="decideProposal(\''+x.id+'\',\'accepted\')">قبول واختيار فائز</button><button class="btn small" onclick="decideProposal(\''+x.id+'\',\'rejected\')">عدم القبول وذكر السبب</button></div></div></div>'
     ).join("") : "لا توجد مشاركات.";
     (allProposals).forEach(x => loadProposalFiles(x.id, "files-"+x.id));
     const tendersBox = $("adminTenders");
     if (tendersBox) tendersBox.innerHTML = (t.data || []).map(x =>
-      '<div class="doc"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.reference || "")+' · '+esc(x.status)+' · آخر أجل '+new Date(x.deadline).toLocaleString("ar-MA")+'</div></div><button class="btn small" onclick="toggleTender(\''+x.id+'\',\''+x.status+'\')">'+(x.status === "open" ? "إغلاق الإعلان" : "إعادة فتح الإعلان")+'</button></div>'
+      '<div class="doc"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.reference || "")+' · '+esc(x.status)+' · آخر أجل '+new Date(x.deadline).toLocaleString("ar-MA")+'</div></div><div class="actions"><button class="btn small" onclick="editTender(\''+x.id+'\')">تعديل الإعلان</button><button class="btn small" onclick="toggleTender(\''+x.id+'\',\''+x.status+'\')">'+(x.status === "open" ? "إغلاق الإعلان" : "إعادة فتح الإعلان")+'</button></div></div>'
     ).join("") || "لا توجد إعلانات.";
     renderStats();
   } catch (e) { console.error(e); alert("تعذر تحميل بيانات الإدارة: " + (e.message || e)); }
@@ -198,6 +220,24 @@ async function loadProposalFiles(proposalId, targetId) {
       '<a class="btn small" target="_blank" rel="noopener" href="'+esc(result.data.signedUrl)+'">'+esc(a.file_name)+'</a>';
   }));
   el.innerHTML = links.join(" ");
+}
+async function decideProposal(id,decision){
+ if(!isAdmin)return;const p=allProposals.find(x=>x.id===id);if(!p)return;
+ const note=prompt(decision==="accepted"?"اكتب ملاحظة القبول (اختياري):":"اكتب سبب عدم قبول المشاركة:",p.decision_note||"");if(note===null)return;
+ if(decision==="rejected"&&!note.trim()){alert("يرجى كتابة سبب عدم القبول.");return;}
+ const {error}=await sb.from("proposals").update({status:decision,decision_note:note.trim()}).eq("id",id);
+ if(error){alert("تعذر حفظ القرار: "+error.message);return;}await renderAdmin();await loadMyProposals();alert("تم حفظ القرار والملاحظة.");
+}
+async function editTender(id){
+ if(!isAdmin)return;const {data:t,error:readError}=await sb.from("tenders").select("*").eq("id",id).single();
+ if(readError){alert("تعذر تحميل الإعلان: "+readError.message);return;}
+ const title=prompt("عنوان الإعلان:",t.title||"");if(title===null)return;
+ const reference=prompt("رقم الإعلان:",t.reference||"");if(reference===null)return;
+ const description=prompt("وصف الإعلان:",t.description||"");if(description===null)return;
+ const deadlineText=prompt("آخر أجل (YYYY-MM-DDTHH:MM):",new Date(t.deadline).toISOString().slice(0,16));if(deadlineText===null)return;
+ const deadline=new Date(deadlineText);if(!title.trim()||!reference.trim()||Number.isNaN(deadline.getTime())){alert("يرجى إدخال عنوان ورقم وتاريخ صحيح.");return;}
+ const {error}=await sb.from("tenders").update({title:title.trim(),reference:reference.trim(),description:description.trim(),deadline:deadline.toISOString()}).eq("id",id);
+ if(error){alert("تعذر تعديل الإعلان: "+error.message);return;}await loadTenders();await renderAdmin();alert("تم تحديث الإعلان.");
 }
 async function approveUser(id) {
   if (!isAdmin) return;
